@@ -1,33 +1,90 @@
-# 🧠 Reason: Advanced Medical Diagnostics & Reasoning Engine
+# REASON AI — AI Health Information Companion
 
-An end-to-end Generative AI web application designed to assist in early disease detection, rare condition diagnosis, and critical emergency triage. Built to act as a reliable "second opinion" tool for patients and healthcare professionals globally.
+REASON AI is an AI-powered health information companion built with Python and Streamlit. It helps users explore general health information, interact with an AI health assistant, and understand information extracted from medical PDF reports.
 
-🔗 **Live Demo:** [https://reason-n8uimhdzo5nmqmth6ndxyg.streamlit.app/]
+The project features a modern, Flutter-inspired medical interface while retaining a Python-based Streamlit architecture.
 
-## 🌍 The Global Problem
-Worldwide, millions of people suffer from rare diseases and complex medical conditions that are frequently misdiagnosed. Furthermore, in emergency situations, patients often panic and delay seeking immediate medical help while researching their symptoms online. Access to specialized, safe, and immediate medical reasoning is highly unequal globally.
+## Key Features
 
-## 💡 The Solution
-**Reason** bridges this gap. It uses advanced Large Language Models (LLMs) to analyze reported symptoms and cross-reference them with vast medical knowledge in real-time. 
+- **AI Health Assistant:** Ask health-related questions and receive AI-generated educational information.
+- **Medical Report Analyzer:** Upload PDF medical reports and analyze their extractable text.
+- **Health History:** View temporary conversation and health-related session history.
+- **Emergency SOS:** Emergency warning detection for potentially serious symptoms, with a manually accessible SOS option.
+- **PDF Export:** Export supported information as PDF.
+- **Modern Medical UI/UX:** Responsive, Flutter-inspired interface with a clean blue, white and teal visual theme.
 
-More importantly, it features a **Python-level Emergency Fail-Safe system**. If life-threatening symptoms are detected, the system immediately overrides the AI to prioritize emergency action before suggesting any medical tests.
+## Technology Stack
 
-## 🚀 Key Features
-*   🚨 **Emergency Fail-Safe (Red Flag Override):** A custom Python-level keyword detector that identifies life-threatening symptoms (e.g., chest pain, stroke signs) and instantly triggers a pulsing, high-visibility emergency banner urging the user to call 911/1122.
-*   **Intelligent Symptom Analysis:** Converts unstructured text (symptoms) into structured medical hypotheses using Llama 3.
-*   **Actionable Insights:** Provides the top 3 possible conditions, urgency levels, and specific tests to request from a doctor.
-*   **Ultra-Fast Inference:** Powered by Groq's LPU inference engine, generating complex medical reasoning reports in under 2 seconds.
-*   **Clean Clinical UI:** A sleek, responsive dashboard (with Light/Dark modes) built for both laptops and mobile devices.
-*   **Secure Architecture:** Uses Streamlit Secrets for secure API key management, ensuring zero backend costs and user privacy.
+| Component | Technology |
+|---|---|
+| Frontend | Streamlit, Custom CSS |
+| Backend | Python |
+| AI Integration | Groq API |
+| AI Model | openai/gpt-oss-120b |
+| PDF Processing | pypdf |
+| PDF Generation | fpdf2 |
+| Deployment | Streamlit Community Cloud |
+| Version Control | GitHub |
 
-## 🛠️ Tech Stack
-*   **Frontend:** Streamlit (Custom CSS for Clinical UI)
-*   **AI Engine:** Groq API (Running `openai/gpt-oss-120b` / Llama 3 models)
-*   **Language:** Python
-*   **Safety Protocol:** Custom Python Keyword Matching & Regex (for Emergency Override)
+## Installation and Setup
 
-## 💻 How to Run This Project Locally
+### 1. Clone the repository
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/bilalshotzz20-debug/Reason.git
+```bash
+git clone YOUR_REPOSITORY_URL
+cd YOUR_PROJECT_FOLDER
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure your Groq API key
+
+Create `.streamlit/secrets.toml`:
+
+```toml
+GROQ_API_KEY = "your_groq_api_key"
+```
+
+Never upload your real API key to GitHub.
+
+### 4. Run the application
+
+```bash
+streamlit run app.py
+```
+
+## Project Structure
+
+```text
+REASON-AI/
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── .streamlit/
+    └── secrets.toml.example
+```
+
+## Safety and Limitations
+
+- REASON AI provides general health information, not a medical diagnosis.
+- It does not replace a qualified healthcare professional.
+- Emergency detection is a basic warning mechanism, not a medical-grade triage system. It may miss emergencies or produce false alerts.
+- In a suspected emergency, contact local emergency services immediately. Do not wait for the application.
+- The application does not automatically call an ambulance, transmit GPS coordinates, or continuously monitor patients.
+- Session history is temporary and should not be treated as a permanent medical record.
+- Scanned PDFs without extractable text may require OCR, which is not included in the current implementation.
+
+## Deployment
+
+The application can be deployed using Streamlit Community Cloud by connecting the GitHub repository and configuring `GROQ_API_KEY` in the app's Secrets settings.
+
+## Project Goal
+
+To make general health information easier to access through an AI-powered interface, document analysis tools, and a user-friendly medical application experience.
+
+**Disclaimer:** REASON AI is an educational project and is not intended to diagnose, treat, cure, or prevent any disease.
