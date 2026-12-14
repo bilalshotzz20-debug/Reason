@@ -1,61 +1,84 @@
-       
-uploaded_files = st.file_uploader(
-    "Drop PDF reports here or browse files",
-    type=["pdf"],
-    accept_multiple_files=True,
-    help="Text-based PDFs work best. Scanned image-only PDFs may not contain extractable text.",
-)
-if uploaded_files:
-    st.info(f"{len(uploaded_files)} PDF file(s) selected.")
-    if st.button("Analyze selected reports", type="primary", use_container_width=True):
-        if not api_key_input:
-            st.error("Groq API key is missing. Add it in the sidebar or configure GROQ_API_KEY in Streamlit Secrets.")
-        else:
-            with st.spinner("Reading PDF text..."):
-                extracted = extract_text_from_pdfs(uploaded_files)
-            if len(extracted.strip()) < 20:
-                st.error("Not enough readable text was found. The PDF may be scanned or image-only.")
-            else:
-                matches = detect_emergency(extracted[:24000])
-                if matches:
-                    activate_emergency(
-                        "Possible emergency warning-sign phrase found in uploaded report text: "
-                        + ", ".join(matches)
                     )
+                    st.session_state.last_report = urgent_text
+                    st.session_state.last_symptoms = f"Emergency scan of {len(uploaded_files)} PDF file(s)."
+                    save_history("Report", "Report flagged for urgent review", urgent_text)
                     st.rerun()
+                else:
+                    with st.spinner("Reading and explaining the report..."):
+                        try:
+                            summary = ask_groq(
+                                REPORT_SYSTEM,
+                                "Analyze only the following extracted medical report text:\n\n"
+                                + extracted[:26000],
+                                max_tokens=2200,
+                            )
+                            st.session_state.last_report = summary
+                            st.session_state.last_symptoms = f"Analysis of {len(uploaded_files)} uploaded PDF report(s)."
+                            save_history("Report", f"{len(uploaded_files)} uploaded report(s)", summary)
+                            st.success("Report explanation generated.")
+                        except Exception as exc:
+                            st.error(
+                                "The PDF text was extracted, but AI analysis failed. "
+                                f"Check the Groq API key and connection. ({type(exc).__name__})"
+                            )
 
-                with st.spinner("Preparing a cautious report summary..."):
-                    try:
-                        client = Groq(api_key=api_key_input)
-                        report_prompt = """
-You are REASON, a cautious health information assistant.
-Summarize only the facts and values explicitly present in the supplied report text.
-Do not invent values, reference ranges, diagnoses, or patient details.
-Explain that abnormal values need interpretation by a qualified clinician.
-Do not prescribe medicines or doses.
-If the supplied text contains possible emergency warning signs, direct the user to emergency services immediately.
-Use:
-### Key findings
-### What the results may mean
-### Urgency and follow-up
-### Questions for a clinician
-"""
-                        response = client.chat.completions.create(
-                            messages=[
-                                {"role": "system", "content": report_prompt},
-                                {"role": "user", "content": extracted[:24000]},
-                            ],
-                            model="openai/gpt-oss-120b",
-                            temperature=0.1,
-                        ).choices[0].message.content
+    if st.session_state.last_report:
+        st.markdown("### Analysis / Summary")
+        st.markdown(st.session_state.last_report)
+        pdf_data = generate_pdf_report(
+            st.session_state.last_report,
+            st.session_state.last_symptoms,
+            title="Medical Report / Chat Summary",
+        )
+        st.download_button(
+            "📥 Download Summary PDF",
+            data=pdf_data,
+            file_name="REASON_AI_Summary.pdf",
+            mime="application/pdf",
+            use_container_width=True,
+        )
+    st.info("Only information present in extracted PDF text can be explained. AI may make mistakes; review the original report with a clinician.")
 
-                        st.markdown('<div class="panel">', unsafe_allow_html=True)
-                        st.markdown(response)
-                        st.markdown('</div>', unsafe_allow_html=True)
 
-                        st.session_state.last_report = response
-                        st.session_state.last_symptoms = (
-                            f"Informational summary of {len(uploaded_files)} uploaded PDF report(s)."
-                        )
-                    except Exception as exc:
-                        st.error(f"Report analysis error: {exc}")
+# -------------------- Health History --------------------------
+elif page == "Health History":
+    st.markdown("## 🗂️ Health History")
+    st.caption("This history is temporary Streamlit session data, not a permanent medical record.")
+    all_entries = st.session_state.chat_history + st.session_state.report_history
+    all_entries.sort(key=lambda item: item["time"], reverse=True)
+
+    if not all_entries:
+        st.info("No saved summaries in this session yet.")
+    else:
+        for index, item in enumerate(all_entries):
+            with st.expander(f"{item['kind']} · {item['title']} · {item['time']}"):
+                st.markdown(item["content"])
+                pdf_data = generate_pdf_report(
+                    item["content"],
+                    item["title"],
+                    title=f"{item['kind']} Summary",
+                )
+                st.download_button(
+                    "Download this summary",
+                    data=pdf_data,
+                    file_name=f"REASON_AI_History_{index + 1}.pdf",
+                    mime="application/pdf",
+                    key=f"history_pdf_{index}",
+                )
+
+    if st.button("Clear all session history", type="secondary"):
+        st.session_state.chat_history = []
+        st.session_state.report_history = []
+        st.session_state.messages = []
+        st.session_state.last_report = ""
+        st.session_state.last_symptoms = ""
+        st.success("Session history cleared.")
+        st.rerun()
+
+
+# -------------------- Footer ----------------------------------
+st.divider()
+st.caption(
+    "REASON AI • General health information only • Not a medical device • "
+    "For suspected emergencies, contact local emergency services."
+)
