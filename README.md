@@ -2,7 +2,7 @@
 
 An end-to-end Generative AI web application designed to assist in early disease detection, rare condition diagnosis, and critical emergency triage. Built to act as a reliable "second opinion" tool for patients and healthcare professionals globally.
 
-🔗 **Live Demo:** [Add your Streamlit Link Here]
+🔗 **Live Demo:** [https://reason-n8uimhdzo5nmqmth6ndxyg.streamlit.app/]
 
 ## 🌍 The Global Problem
 Worldwide, millions of people suffer from rare diseases and complex medical conditions that are frequently misdiagnosed. Furthermore, in emergency situations, patients often panic and delay seeking immediate medical help while researching their symptoms online. Access to specialized, safe, and immediate medical reasoning is highly unequal globally.
