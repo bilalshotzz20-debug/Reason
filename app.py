@@ -46,54 +46,224 @@ for key, value in DEFAULTS.items():
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-    html, body, [class*="css"] { font-family: 'Plus Jakarta Sans', sans-serif !important; }
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+    :root {
+      --ink: #142b3b;
+      --muted: #718494;
+      --blue: #2477d4;
+      --blue-dark: #155da9;
+      --teal: #18a99b;
+      --line: #e5edf2;
+      --surface: #ffffff;
+      --canvas: #f4f8fb;
+    }
+
+    html, body, [class*="css"] {
+      font-family: 'DM Sans', sans-serif !important;
+      color: var(--ink);
+    }
     .stApp {
-      background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
-      background-image:
-        radial-gradient(at 0% 0%, rgba(139,92,246,.13) 0, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(6,182,212,.13) 0, transparent 50%);
-      color: #0F172A;
+      background:
+        radial-gradient(circle at 5% 0%, rgba(36,119,212,.07), transparent 27rem),
+        radial-gradient(circle at 95% 5%, rgba(24,169,155,.06), transparent 24rem),
+        var(--canvas);
     }
     #MainMenu, footer { visibility: hidden; }
-    .block-container { max-width: 1050px; padding-top: 2rem; padding-bottom: 2rem; }
-    [data-testid="stSidebar"] { background: rgba(255,255,255,.97); border-right: 1px solid #E2E8F0; }
-    .hero { text-align:center; margin: 4px 0 24px; }
-    .hero h1 {
-      font-size: 3.2rem; font-weight: 800; margin: 0;
-      background: linear-gradient(45deg,#8B5CF6,#EC4899,#06B6D4);
-      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    [data-testid="stHeader"] { background: rgba(244,248,251,.82); }
+    .block-container {
+      max-width: 1240px;
+      padding: 1.35rem 2rem 3rem;
     }
-    .hero p { color:#64748B; font-size:.9rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
-    .chat-bubble-user {
-      background:linear-gradient(135deg,#6366F1,#8B5CF6); color:white;
-      padding:15px 20px; border-radius:20px 20px 0 20px; margin:10px 0 15px 18%;
-      box-shadow:0 4px 15px rgba(99,102,241,.2);
+
+    [data-testid="stSidebar"] {
+      background: #fff;
+      border-right: 1px solid var(--line);
     }
-    .chat-bubble-ai {
-      background:white; border:1px solid #E2E8F0; color:#0F172A;
-      padding:15px 20px; border-radius:20px 20px 20px 0; margin:10px 18% 15px 0;
-      box-shadow:0 4px 15px rgba(0,0,0,.04);
+    [data-testid="stSidebar"] > div:first-child { padding-top: 1.3rem; }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+      color: var(--muted);
+    }
+    [data-testid="stSidebar"] .stRadio > label {
+      font-size: .76rem;
+      color: #8a9aa6;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    [data-testid="stSidebar"] .stRadio div[role="radiogroup"] {
+      gap: .35rem;
+    }
+    [data-testid="stSidebar"] .stRadio div[role="radiogroup"] label {
+      padding: .72rem .85rem;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      transition: .18s ease;
+    }
+    [data-testid="stSidebar"] .stRadio div[role="radiogroup"] label:hover {
+      background: #f1f7fc;
+      border-color: #e1edf6;
+    }
+    [data-testid="stSidebar"] .stRadio div[role="radiogroup"] label p {
+      font-weight: 650;
+      color: #395467;
+    }
+    [data-testid="stSidebar"] .stRadio div[role="radiogroup"] label:has(input:checked) {
+      background: #eaf4ff;
+      border-color: #d7eaff;
+    }
+    [data-testid="stSidebar"] .stRadio div[role="radiogroup"] label:has(input:checked) p {
+      color: var(--blue-dark);
+      font-weight: 800;
+    }
+
+    .brand-row {
+      display:flex; align-items:center; gap:12px; padding: 4px 2px 18px;
+    }
+    .brand-mark {
+      width:46px; height:46px; border-radius:15px;
+      display:flex; align-items:center; justify-content:center;
+      color:#fff; font-size:22px; font-weight:800;
+      background:linear-gradient(145deg,#2477d4,#18a99b);
+      box-shadow:0 8px 18px rgba(36,119,212,.2);
+    }
+    .brand-name {
+      color:var(--ink); font-family:'Manrope',sans-serif;
+      font-size:1.13rem; font-weight:800; letter-spacing:-.04em;
+    }
+    .brand-tag { color:#8294a2; font-size:.68rem; margin-top:1px; }
+    .sidebar-sos {
+      background:#fff5f4; border:1px solid #ffe0dc;
+      border-radius:16px; padding:14px; margin:8px 0 10px;
+    }
+    .sidebar-sos strong { color:#a8342b; font-size:.9rem; }
+    .sidebar-sos p { color:#98635e !important; font-size:.74rem; margin:.3rem 0 0; }
+
+    .topline {
+      display:flex; justify-content:space-between; align-items:center;
+      gap:1rem; margin: .1rem 0 1.15rem;
+    }
+    .eyebrow {
+      color:#7890a1; font-size:.72rem; font-weight:800;
+      letter-spacing:.13em; text-transform:uppercase;
+    }
+    .page-heading {
+      font-family:'Manrope',sans-serif; font-size:1.85rem;
+      line-height:1.2; font-weight:800; letter-spacing:-.055em;
+      color:var(--ink); margin:.28rem 0 .35rem;
+    }
+    .page-subtitle { color:var(--muted); font-size:.93rem; margin:0; }
+    .welcome-card {
+      position:relative; overflow:hidden; color:white;
+      background:linear-gradient(115deg,#1769b5 0%,#247fd0 52%,#19a99b 100%);
+      border-radius:24px; padding:27px 30px; margin: 0 0 20px;
+      box-shadow:0 14px 34px rgba(27,111,184,.16);
+    }
+    .welcome-card:after {
+      content:"+"; position:absolute; right:7%; top:-45px;
+      font-size:210px; line-height:1; font-weight:300;
+      color:rgba(255,255,255,.09);
+    }
+    .welcome-card h2 {
+      color:white !important; font-family:'Manrope',sans-serif;
+      font-size:1.65rem; letter-spacing:-.04em; margin:0 0 8px;
+    }
+    .welcome-card p {
+      color:rgba(255,255,255,.86) !important; max-width:610px;
+      font-size:.91rem; margin:0;
+    }
+    .section-heading {
+      font-family:'Manrope',sans-serif; font-size:1.08rem;
+      font-weight:800; letter-spacing:-.025em; color:var(--ink);
+      margin:1.2rem 0 .75rem;
+    }
+    .metric-card, .feature-card, .info-card {
+      background:var(--surface); border:1px solid var(--line);
+      border-radius:19px; padding:18px 19px;
+      box-shadow:0 5px 18px rgba(24,55,75,.035);
+      height:100%;
+    }
+    .metric-label { color:#8294a2; font-size:.76rem; font-weight:700; }
+    .metric-value {
+      color:var(--ink); font-family:'Manrope',sans-serif;
+      font-size:1.55rem; font-weight:800; margin-top:5px;
+    }
+    .metric-note { color:#92a2ad; font-size:.72rem; margin-top:2px; }
+    .feature-icon {
+      width:42px; height:42px; display:flex; align-items:center;
+      justify-content:center; border-radius:13px; font-size:20px;
+      background:#eaf4ff; margin-bottom:13px;
+    }
+    .feature-card h3 {
+      font-family:'Manrope',sans-serif; color:var(--ink);
+      font-size:1rem; margin:0 0 5px; font-weight:800;
+    }
+    .feature-card p { color:var(--muted); font-size:.82rem; margin:0; }
+    .hero-note {
+      border:1px solid #dcece9; background:#f1faf8; color:#46756f;
+      border-radius:15px; padding:13px 16px; font-size:.8rem;
+      margin-top:15px;
     }
     .emergency-banner {
-      background:linear-gradient(135deg,#FEF2F2,#FEE2E2); border-left:6px solid #DC2626;
-      padding:20px; border-radius:13px; margin:14px 0;
-      box-shadow:0 4px 15px rgba(239,68,68,.12);
+      background:linear-gradient(120deg,#fff1f0,#fff8f6);
+      border:1px solid #ffd8d3; border-left:5px solid #dc5145;
+      padding:20px 22px; border-radius:17px; margin:12px 0 20px;
+      box-shadow:0 6px 20px rgba(220,81,69,.07);
     }
-    .emergency-banner h3 { color:#991B1B !important; margin-top:0; }
-    .emergency-banner p, .emergency-banner li { color:#7F1D1D !important; }
-    .soft-card { background:white; border:1px solid #E2E8F0; border-radius:16px; padding:18px; }
-    .stButton > button, .stDownloadButton > button {
-      border-radius:11px; font-weight:700; min-height:42px;
+    .emergency-banner h3 { color:#9e2d26 !important; margin-top:0; }
+    .emergency-banner p, .emergency-banner li { color:#78443f !important; }
+    .chat-bubble-user {
+      background:linear-gradient(135deg,#2477d4,#1768b8); color:white;
+      padding:15px 19px; border-radius:19px 19px 5px 19px;
+      margin:10px 0 15px 16%; box-shadow:0 5px 16px rgba(36,119,212,.14);
     }
-    .stTextArea textarea { border-radius:14px !important; background:white !important; }
-    [data-testid="stFileUploadDropzone"] {
-      background:white !important; border:2px dashed #A78BFA !important; border-radius:15px !important;
+    .chat-bubble-ai {
+      background:white; border:1px solid var(--line); color:var(--ink);
+      padding:15px 19px; border-radius:19px 19px 19px 5px;
+      margin:10px 16% 15px 0; box-shadow:0 5px 16px rgba(24,55,75,.035);
     }
-    @media(max-width:700px) {
-      .hero h1 { font-size:2.35rem; }
-      .chat-bubble-user { margin-left:5%; }
-      .chat-bubble-ai { margin-right:5%; }
+    .stButton > button, .stDownloadButton > button,
+    [data-testid="stFormSubmitButton"] button {
+      border-radius:13px; font-weight:750; min-height:44px;
+      border:1px solid #dce7ef; transition:all .18s ease;
+    }
+    .stButton > button[kind="primary"],
+    [data-testid="stFormSubmitButton"] button[kind="primary"] {
+      background:linear-gradient(110deg,#2477d4,#1768b8);
+      border:0; color:white; box-shadow:0 7px 16px rgba(36,119,212,.16);
+    }
+    .stButton > button:hover, .stDownloadButton > button:hover {
+      transform:translateY(-1px); border-color:#9fc7e8;
+    }
+    .stTextArea textarea, .stTextInput input {
+      border-radius:13px !important; background:white !important;
+      border-color:#dce7ef !important;
+    }
+    [data-testid="stFileUploaderDropzone"] {
+      background:#fbfdff !important; border:2px dashed #b9d6ed !important;
+      border-radius:17px !important;
+    }
+    [data-testid="stMetric"] {
+      background:white; border:1px solid var(--line);
+      border-radius:17px; padding:14px 16px;
+    }
+    [data-testid="stExpander"] {
+      border:1px solid var(--line); border-radius:15px; background:white;
+    }
+    .stAlert { border-radius:14px; }
+    hr { border-color:var(--line) !important; }
+    .app-footer {
+      color:#93a2ad; text-align:center; font-size:.73rem;
+      padding:1rem 0 .2rem;
+    }
+
+    @media(max-width:800px) {
+      .block-container { padding:1rem 1rem 2rem; }
+      .page-heading { font-size:1.55rem; }
+      .welcome-card { padding:22px 20px; border-radius:19px; }
+      .welcome-card h2 { font-size:1.35rem; }
+      .chat-bubble-user { margin-left:4%; }
+      .chat-bubble-ai { margin-right:4%; }
     }
     </style>
     """,
@@ -222,8 +392,16 @@ def detect_emergency(text: str, source: str = "chat") -> list[str]:
                 if EDUCATIONAL_CONTEXT.search(sentence):
                     continue
                 # Avoid triggering on "I do not have..." or past history.
-                prefix = sentence[: max(0, match.start() - (text.rfind(".", 0, match.start()) + 1))]
-                if NEGATION_OR_NONCURRENT.search(prefix):
+                sentence_match_start = sentence.lower().find(match.group(0).lower())
+                before_match = sentence[:sentence_match_start] if sentence_match_start >= 0 else sentence
+                after_match = sentence[sentence_match_start + len(match.group(0)):] if sentence_match_start >= 0 else ""
+                temporal_after = re.search(
+                    r"\b(last year|last month|last week|yesterday|previously|"
+                    r"years? ago|months? ago|in the past|when i was|at that time)\b",
+                    after_match,
+                    re.I,
+                )
+                if NEGATION_OR_NONCURRENT.search(before_match) or temporal_after:
                     continue
                 # Require a first-person/current-person report for ambiguous
                 # symptom phrases. Explicit unconsciousness/overdose wording
@@ -445,50 +623,58 @@ def save_history(kind: str, title: str, content: str) -> None:
 
 # -------------------- Sidebar -------------------------------
 with st.sidebar:
-    st.markdown("## 🧠 REASON AI")
-    st.caption("Clear Information. More Confident Conversations.")
-    st.divider()
+    st.markdown(
+        '<div class="brand-row"><div class="brand-mark">R</div>'
+        '<div><div class="brand-name">REASON AI</div>'
+        '<div class="brand-tag">HEALTH INFORMATION COMPANION</div></div></div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown("##### WORKSPACE")
     page = st.radio(
         "Navigation",
         ["Overview", "Health Chat", "Report Analyzer", "Health History"],
         label_visibility="collapsed",
+        key="navigation",
     )
     st.divider()
-    st.markdown("### 🚨 Emergency SOS")
+    st.markdown(
+        '<div class="sidebar-sos"><strong>Emergency support</strong>'
+        '<p>Manual SOS is always available. If someone may be in immediate danger, contact emergency services.</p></div>',
+        unsafe_allow_html=True,
+    )
     st.text_input("Local emergency number", key="emergency_number")
-    if st.button("ACTIVATE MANUAL SOS", type="primary", use_container_width=True):
+    if st.button("🚨  ACTIVATE MANUAL SOS", type="primary", use_container_width=True):
         activate_emergency(["Manual SOS activated by the user"])
         st.rerun()
-    st.caption("SOS stays inactive unless warning signs are detected or you activate it.")
 
     st.divider()
-    st.markdown("### ⚙️ System Settings")
+    st.markdown("##### AI CONNECTION")
     try:
         configured_key = bool(st.secrets.get("GROQ_API_KEY", ""))
     except Exception:
         configured_key = False
 
     if configured_key:
-        st.success("Groq API key connected securely.")
+        st.success("Groq API connected")
     else:
-        st.warning("Groq API key required for AI features.")
+        st.warning("Groq API key required")
         st.text_input(
             "Temporary Groq API key",
             type="password",
             key="temporary_api_key",
-            placeholder="gsk_...",
+            placeholder="Enter Groq key",
         )
-    st.divider()
     st.caption(
-        "Disclaimer: REASON AI is an informational tool, not a medical device. "
-        "It does not replace doctors or emergency services."
+        "REASON AI provides general information only. It is not a medical device "
+        "and does not replace a clinician or emergency services."
     )
 
 
 # -------------------- Header and SOS panel -------------------
 st.markdown(
-    '<div class="hero"><h1>🧠 Reason</h1>'
-    '<p>Clear Information. More Confident Conversations.</p></div>',
+    '<div class="topline"><div><div class="eyebrow">YOUR PERSONAL HEALTH COMPANION</div>'
+    '<div class="page-heading">REASON AI</div>'
+    '<p class="page-subtitle">Clear Information. More Confident Conversations.</p></div></div>',
     unsafe_allow_html=True,
 )
 render_emergency_panel()
@@ -496,24 +682,88 @@ render_emergency_panel()
 
 # -------------------- Overview --------------------------------
 if page == "Overview":
-    st.markdown("## Welcome to REASON AI")
-    st.write("Understand health information and prepare for more confident conversations with healthcare professionals.")
+    st.markdown(
+        '<div class="welcome-card"><div class="eyebrow" style="color:#d9efff">WELCOME TO REASON AI</div>'
+        '<h2>Health information, made easier.</h2>'
+        '<p>Ask health questions, understand text-readable medical reports, and prepare for more confident conversations with healthcare professionals.</p></div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown('<div class="section-heading">Your workspace</div>', unsafe_allow_html=True)
     c1, c2, c3 = st.columns(3)
-    c1.metric("Chat summaries", len(st.session_state.chat_history))
-    c2.metric("Report summaries", len(st.session_state.report_history))
-    c3.metric("Emergency SOS", "Standby" if not st.session_state.emergency_active else "Active")
-    left, right = st.columns(2)
-    with left:
-        st.markdown('<div class="soft-card"><h3>🩺 Health Chat</h3><p>Ask general health questions and receive simple explanations.</p></div>', unsafe_allow_html=True)
-    with right:
-        st.markdown('<div class="soft-card"><h3>📄 Report Analyzer</h3><p>Upload text-readable PDF reports and understand the information they contain.</p></div>', unsafe_allow_html=True)
-    st.info("Emergency detection is not a medical-grade detector. If you think someone is in danger, seek emergency help even if no alert appears.")
+    with c1:
+        st.markdown(
+            f'<div class="metric-card"><div class="metric-label">CHAT SUMMARIES</div>'
+            f'<div class="metric-value">{len(st.session_state.chat_history)}</div>'
+            '<div class="metric-note">Saved in this session</div></div>',
+            unsafe_allow_html=True,
+        )
+    with c2:
+        st.markdown(
+            f'<div class="metric-card"><div class="metric-label">REPORT SUMMARIES</div>'
+            f'<div class="metric-value">{len(st.session_state.report_history)}</div>'
+            '<div class="metric-note">Reports explained this session</div></div>',
+            unsafe_allow_html=True,
+        )
+    with c3:
+        sos_label = "Active" if st.session_state.emergency_active else "Standby"
+        st.markdown(
+            f'<div class="metric-card"><div class="metric-label">EMERGENCY SOS</div>'
+            f'<div class="metric-value">{sos_label}</div>'
+            '<div class="metric-note">Manual SOS is available in the sidebar</div></div>',
+            unsafe_allow_html=True,
+        )
+
+    st.markdown('<div class="section-heading">Explore health tools</div>', unsafe_allow_html=True)
+    f1, f2 = st.columns(2)
+    with f1:
+        st.markdown(
+            '<div class="feature-card"><div class="feature-icon">💬</div>'
+            '<h3>AI Health Assistant</h3><p>Ask general health questions and receive clear, cautious explanations.</p></div>',
+            unsafe_allow_html=True,
+        )
+        if st.button("Open Health Chat  →", key="go_chat", use_container_width=True):
+            st.session_state.navigation = "Health Chat"
+            st.rerun()
+    with f2:
+        st.markdown(
+            '<div class="feature-card"><div class="feature-icon">📄</div>'
+            '<h3>Medical Report Analyzer</h3><p>Upload one or more text-readable PDF reports and understand the information they contain.</p></div>',
+            unsafe_allow_html=True,
+        )
+        if st.button("Open Report Analyzer  →", key="go_reports", use_container_width=True):
+            st.session_state.navigation = "Report Analyzer"
+            st.rerun()
+
+    f3, f4 = st.columns(2)
+    with f3:
+        st.markdown(
+            '<div class="feature-card"><div class="feature-icon">🗂️</div>'
+            '<h3>Health History</h3><p>Review chat and report summaries saved temporarily in this session.</p></div>',
+            unsafe_allow_html=True,
+        )
+        if st.button("View Health History  →", key="go_history", use_container_width=True):
+            st.session_state.navigation = "Health History"
+            st.rerun()
+    with f4:
+        st.markdown(
+            '<div class="feature-card"><div class="feature-icon">🛡️</div>'
+            '<h3>Safety first</h3><p>Emergency phrase detection is only a basic warning aid, not medical-grade triage.</p></div>',
+            unsafe_allow_html=True,
+        )
+
+    st.markdown(
+        '<div class="hero-note"><b>Important:</b> If you believe someone is in immediate danger, '
+        'contact local emergency services even if REASON AI does not show an alert. '
+        'The app cannot call an ambulance, send GPS, or monitor a patient.</div>',
+        unsafe_allow_html=True,
+    )
 
 
 # -------------------- Health Chat -----------------------------
 elif page == "Health Chat":
-    st.markdown("## 🩺 Health Chat")
-    st.caption("General health information only — not diagnosis or treatment.")
+    st.markdown('<div class="eyebrow">ASK AND LEARN</div><div class="page-heading">AI Health Assistant</div><p class="page-subtitle">General health information only — not diagnosis or treatment.</p>', unsafe_allow_html=True)
+    
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
@@ -579,7 +829,7 @@ elif page == "Health Chat":
 
 # -------------------- Report Analyzer -------------------------
 elif page == "Report Analyzer":
-    st.markdown("## 📄 Medical Report Analyzer")
+    st.markdown('<div class="eyebrow">UNDERSTAND YOUR DOCUMENTS</div><div class="page-heading">Medical Report Analyzer</div>', unsafe_allow_html=True)
     st.caption("Upload one or multiple PDF reports. Scanned image-only PDFs may not contain readable text.")
     uploaded_files = st.file_uploader(
         "Drop PDF reports here or browse files",
@@ -650,7 +900,7 @@ elif page == "Report Analyzer":
 
 # -------------------- Health History --------------------------
 elif page == "Health History":
-    st.markdown("## 🗂️ Health History")
+    st.markdown('<div class="eyebrow">YOUR SESSION RECORDS</div><div class="page-heading">Health History</div>', unsafe_allow_html=True)
     st.caption("This history is temporary Streamlit session data, not a permanent medical record.")
     all_entries = st.session_state.chat_history + st.session_state.report_history
     all_entries.sort(key=lambda item: item["time"], reverse=True)
@@ -686,7 +936,4 @@ elif page == "Health History":
 
 # -------------------- Footer ----------------------------------
 st.divider()
-st.caption(
-    "REASON AI • General health information only • Not a medical device • "
-    "For suspected emergencies, contact local emergency services."
-)
+st.markdown('<div class="app-footer">REASON AI · General health information only · Not a medical device · For suspected emergencies, contact local emergency services.</div>', unsafe_allow_html=True)
